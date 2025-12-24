@@ -31,6 +31,8 @@ $result = mysqli_query($conn, $sql);
                     <th>Email</th>
                     <th>Branch</th>
                     <th>College</th>
+                    <th>Operations</th>
+
                 </tr>
             </thead>
             <tbody>
@@ -43,7 +45,15 @@ $result = mysqli_query($conn, $sql);
                 <td>{$row['name']}</td>
                 <td>{$row['email']}</td>
                 <td>{$row['branch']}</td>
-                <td>{$row['college_name']}</td>
+                <td>{$row['college_name']}
+                
+                </td>
+
+                <td>
+                    <a href='update.php?updateid={$row['id']}' class='btn btn-primary btn-sm'>UPDATE</a>
+                    <a href='delete.php?deleteid={$row['id']}' class='btn btn-danger btn-sm mx-2'>DELETE</a>
+                </td>
+          
             </tr>";
                     $sn++;
                 }
