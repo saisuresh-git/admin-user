@@ -5,6 +5,7 @@ if (!isset($_SESSION['name'])) {
     exit();
 }
 ?>
+<!-- hello -->
 <h2>Welcome <?php echo $_SESSION['role'];
             ?></h2>
 <p>This is the dashboard page. Only logged-in users can see this.</p>
