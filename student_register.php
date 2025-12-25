@@ -129,8 +129,8 @@ if (isset($_POST['submit'])) {
                 <select name="role" required>
                     <option value="">Select Role</option>
                     <option value="student">student</option>
-                    <option value="employee">employee</option>
-                    <option value="admin">admin</option>
+                    <option disabled value="employee">employee</option>
+                    <option disabled value="admin">admin</option>
                     < </select>
             </div>
 

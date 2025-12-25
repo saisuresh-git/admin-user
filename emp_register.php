@@ -39,69 +39,69 @@ if (isset($_POST['submit'])) {
     <title>Student Registration</title>
 
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: linear-gradient(120deg, #6a11cb, #2575fc);
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(120deg, #6a11cb, #2575fc);
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
 
-        .form-container {
-            background: #fff;
-            padding: 30px;
-            width: 420px;
-            border-radius: 12px;
-            box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.2);
-        }
+    .form-container {
+        background: #fff;
+        padding: 30px;
+        width: 420px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 18px rgba(0, 0, 0, 0.2);
+    }
 
-        .form-container h2 {
-            text-align: center;
-            margin-bottom: 20px;
-            color: #333;
-            font-size: 28px;
-        }
+    .form-container h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+        font-size: 28px;
+    }
 
-        .input-group {
-            margin-bottom: 18px;
-        }
+    .input-group {
+        margin-bottom: 18px;
+    }
 
-        .input-group label {
-            font-weight: bold;
-            display: block;
-            margin-bottom: 6px;
-            color: #444;
-        }
+    .input-group label {
+        font-weight: bold;
+        display: block;
+        margin-bottom: 6px;
+        color: #444;
+    }
 
-        /* SAME HEIGHT FOR INPUT & SELECT */
-        .input-group input,
-        .input-group select {
-            width: 100%;
-            padding: 10px;
-            height: 38px;
-            /* EXACT SAME HEIGHT */
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 16px;
-            box-sizing: border-box;
-        }
+    /* SAME HEIGHT FOR INPUT & SELECT */
+    .input-group input,
+    .input-group select {
+        width: 100%;
+        padding: 10px;
+        height: 38px;
+        /* EXACT SAME HEIGHT */
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
 
-        .btn {
-            width: 100%;
-            background: #2575fc;
-            color: #fff;
-            padding: 12px;
-            border: none;
-            border-radius: 8px;
-            font-size: 18px;
-            cursor: pointer;
-            transition: 0.3s;
-        }
+    .btn {
+        width: 100%;
+        background: #2575fc;
+        color: #fff;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
 
-        .btn:hover {
-            background: #1a5ad9;
-        }
+    .btn:hover {
+        background: #1a5ad9;
+    }
     </style>
 </head>
 
@@ -127,8 +127,8 @@ if (isset($_POST['submit'])) {
                 <label>Role</label>
                 <select name="role" required>
                     <option value="">Select Role</option>
-                    <option value="admin">admin</option>
-                    <option value="student">student</option>
+                    <option disabled value="admin">admin</option>
+                    <option disabled value="student">student</option>
                     <option value="employee">employee</option>
                 </select>
             </div>

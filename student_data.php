@@ -50,8 +50,8 @@ $result = mysqli_query($conn, $sql);
                 </td>
 
                 <td>
-                    <a href='update.php?updateid={$row['id']}' class='btn btn-primary btn-sm'>UPDATE</a>
-                    <a href='delete.php?deleteid={$row['id']}' class='btn btn-danger btn-sm mx-2'>DELETE</a>
+                    <a href='student_operation.php?updateid={$row['id']}' class='btn btn-primary btn-sm'>UPDATE</a>
+                    <a href='student_operation.php?deleteid={$row['id']}' class='btn btn-danger btn-sm mx-2'>DELETE</a>
                 </td>
           
             </tr>";

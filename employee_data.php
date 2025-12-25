@@ -27,7 +27,7 @@ $result = mysqli_query($conn, $sql);
                     <th>S NO</th>
                     <th>Name</th>
                     <th>Email</th>
-                    <th>Branch</th>
+                    <th>Department</th>
                     <th>College</th>
                 </tr>
             </thead>
