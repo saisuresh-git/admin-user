@@ -42,6 +42,11 @@ $result = mysqli_query($conn, $sql);
                 <td>{$row['emp_email']}</td>
                 <td>{$row['department']}</td>
                 <td>{$row['collegename']}</td>
+
+                <td>
+                    <a href='employee_.php?updateid={$row['id']}' class='btn btn-primary btn-sm'>UPDATE</a>
+                    <a href='delete.php?deleteid={$row['id']}' class='btn btn-danger btn-sm mx-2'>DELETE</a>
+                </td>
             </tr>";
                     $sn++;
                 }
