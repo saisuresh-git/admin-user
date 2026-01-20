@@ -1,10 +1,10 @@
 <?php include 'conn.php';
 if (isset($_GET['deleteid'])) {
     $id = $_GET['deleteid'];
-    $sql = "DELETE  FROM users WHERE id=$id";
+    $sql = "DELETE  FROM employees WHERE emp_id=$id";
     $result = mysqli_query($conn, $sql);
     if ($result) {
-        header("Location: student_data.php"); // 👈 redirect
+        header("Location: employee_data.php");
         exit();
     } else {
         echo "Error: " . mysqli_error($conn);
@@ -12,38 +12,34 @@ if (isset($_GET['deleteid'])) {
 }
 if (isset($_GET['updateid'])) {
     $id = $_GET['updateid'];
-    $sql = "SELECT * FROM users WHERE id =  $id";
+    $sql = "SELECT * FROM employees WHERE emp_id =  $id";
     $result = mysqli_query($conn, $sql);
     $row = mysqli_fetch_assoc($result);
-    $name = $row['name'];
-    $email = $row['email'];
+    $name = $row['emp_name'];
+    $email = $row['emp_email'];
     $role = $row['role'];
-    $branch = $row['branch'];
-    $collegename = $row['college_name'];
-    $password = $row['pass'];
+    $branch = $row['department'];
+    $collegename = $row['collegename'];
+    $password = $row['emp_pass'];
 }
 
 
 if (isset($_POST['submit'])) {
 
-    $student_name = $_POST['studentname'];
-    $student_email = $_POST['studentemail'];
+    $student_name = $_POST['emp_name'];
+    $student_email = $_POST['emp_email'];
     $student_role = $_POST['role'];
-    $student_branch = $_POST['branch'];
+    $student_branch = $_POST['department'];
     $student_collegename = $_POST['collegename'];
-    $student_password = $_POST['password'];
+    $student_password = $_POST['emp_pass'];
 
-    // Clean SQL (no spaces inside '')
-    // $sql = "INSERT INTO users (name,email,role,branch,college_name,pass) 
-    //         VALUES ('$student_name', '$student_email', '$student_role', 
-    //                 '$student_branch', '$student_collegename', '$student_password')";
-    // echo "$student_name";
 
-    $sql = "UPDATE  users SET name= '$student_name',email='$student_email',role='$student_role',branch='$student_branch',college_name='$student_collegename',pass='$student_password'   WHERE id=$id";
+
+    $sql = "UPDATE  employees SET emp_name= '$student_name',emp_email='$student_email',role='$student_role',department='$student_branch',collegename='$student_collegename',emp_pass='$student_password'   WHERE emp_id =$id";
     $result = mysqli_query($conn, $sql);
 
     if ($result) {
-        header("location:student_data.php");
+        header("location:employee_data.php");
         echo "Data updated  Successfully";
 
         exit();
@@ -141,46 +137,55 @@ if (isset($_POST['submit'])) {
 
             <div class="input-group">
                 <label>Student Name</label>
-                <input type="text" name="studentname" required value="<?php echo $name; ?>">
+                <input type="text" name="emp_name" required value="<?php echo $name;
+                                                                    ?>">
             </div>
 
             <div class="input-group">
                 <label>Email</label>
-                <input type="email" name="studentemail" required value="<?php echo $email; ?>">
+                <input type="email" name="emp_email" required value="<?php echo $email;
+                                                                        ?>">
             </div>
 
             <div class="input-group">
                 <label>Role</label>
                 <select name="role" required value="<?php echo $role; ?>">
                     <option value="">Select Role</option>
-                    <option value="student" <?php if ($role == 'student') echo 'selected'; ?>>student</option>
-                    <option disabled value="employee">employee</option>
+                    <option disabled value="student">student</option>
+                    <option value="employee" <?php if ($role == 'employee') echo 'selected'; ?>>employee</option>
                     <option disabled value="admin">admin</option>
                     < </select>
             </div>
 
             <div class="input-group">
-                <label>Branch</label>
-                <select name="branch" required>
-                    <option value="">-- Select Branch --</option>
-                    <option value="CSE" <?php if ($branch == 'CSE') echo 'selected'; ?>>CSE</option>
-                    <option value="ECE" <?php if ($branch == 'ECE') echo 'selected'; ?>>ECE</option>
-                    <option value="EEE" <?php if ($branch == 'EEE') echo 'selected'; ?>>EEE</option>
-                    <option value="Mechanical" <?php if ($branch == 'Mechanical') echo 'selected'; ?>>Mechanical
+                <label>Department</label>
+                <select name="department" required>
+                    <option value="">-- Select Department --</option>
+                    <option value="CSE" <?php if ($branch == 'CSE') echo 'selected';
+                                        ?>>CSE</option>
+                    <option value="ECE" <?php if ($branch == 'ECE') echo 'selected';
+                                        ?>>ECE</option>
+                    <option value="EEE" <?php if ($branch == 'EEE') echo 'selected';
+                                        ?>>EEE</option>
+                    <option value="Mechanical" <?php if ($branch == 'Mechanical') echo 'selected';
+                                                ?>>Mechanical
                     </option>
-                    <option value="Civil" <?php if ($branch == 'Civil') echo 'selected'; ?>>Civil</option>
+                    <option value="Civil" <?php if ($branch == 'Civil') echo 'selected';
+                                            ?>>Civil</option>
                 </select>
             </div>
 
 
             <div class="input-group">
                 <label>College Name</label>
-                <input type="text" name="collegename" required value="<?php echo $collegename; ?>">
+                <input type="text" name="collegename" required value="<?php echo $collegename;
+                                                                        ?>">
             </div>
 
             <div class="input-group">
                 <label>Password</label>
-                <input type="text" name="password" required value="<?php echo $password; ?>">
+                <input type="text" name="emp_pass" required value="<?php echo $password;
+                                                                    ?>">
             </div>
 
             <button class="btn" type="submit" name="submit">Register</button>

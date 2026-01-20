@@ -19,7 +19,7 @@ $result = mysqli_query($conn, $sql);
     <div class="container mt-5">
         <div class="d-flex justify-content-between">
             <h2>Employees List</h2>
-            <a href="student_register.php" class="btn btn-primary my-3">Add Employee</a>
+            <a href="student_register.php?from=admin" class="btn btn-primary my-3">Add Employee</a>
         </div>
         <table class="table table-bordered">
             <thead>
@@ -29,6 +29,8 @@ $result = mysqli_query($conn, $sql);
                     <th>Email</th>
                     <th>Department</th>
                     <th>College</th>
+                    <th>Operation</th>
+
                 </tr>
             </thead>
             <tbody>
@@ -42,6 +44,10 @@ $result = mysqli_query($conn, $sql);
                 <td>{$row['emp_email']}</td>
                 <td>{$row['department']}</td>
                 <td>{$row['collegename']}</td>
+                <td>
+                    <a href='employee_operation.php?updateid={$row['emp_id']}' class='btn btn-primary btn-sm'>UPDATE</a>
+                    <a href='employee_operation.php?deleteid={$row['emp_id']}' class='btn btn-danger btn-sm mx-2'>DELETE</a>
+                </td>
             </tr>";
                     $sn++;
                 }
